@@ -4,6 +4,7 @@
 [![npm](https://tabnas.github.io/status/badges/railroad-npm.svg)](https://www.npmjs.com/package/@tabnas/railroad)
 [![CI](https://github.com/tabnas/railroad/actions/workflows/ci.yml/badge.svg)](https://github.com/tabnas/railroad/actions/workflows/ci.yml)
 [![go](https://tabnas.github.io/status/badges/railroad-go.svg)](https://pkg.go.dev/github.com/tabnas/railroad/go)
+[![crates.io](https://tabnas.github.io/status/badges/railroad-crate.svg)](https://crates.io/crates/tabnas-railroad)
 [![tabnas standard](https://tabnas.github.io/status/badges/railroad-standard.svg)](https://tabnas.github.io/status/)
 <!-- /tabnas-badges -->
 
