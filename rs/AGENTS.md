@@ -32,14 +32,13 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt
 ```
 
-Three path dependencies on sibling checkouts: the engine, whose package
-is `tabnas-parser` and whose library is still imported as `tabnas`
-(`tabnas = { package = "tabnas-parser", path = "../../parser/rs" }`),
-`tabnas-json` (`../../json/rs`, the CLI's built-in grammar and the test
-grammar) and, dev-only, `tabnas-support` (`../../support/rs`). All three
-are on crates.io, but the committed manifest stays path-only whatever the
-registry holds (admin ADR-21), so `ci/rust/run.sh` refuses to run without
-all three checkouts.
+Three tabnas crates, all from **crates.io** at the versions `Cargo.toml`
+names and `Cargo.lock` records: the engine, whose package is
+`tabnas-parser` and whose library is still imported as `tabnas`,
+`tabnas-json` (the CLI's built-in grammar and the test grammar) and,
+dev-only, `tabnas-support`. No checkout beside this repository is read,
+and `ci/rust/run.sh` runs every cargo command `--locked`, so the lock is
+the resolution the gate tests.
 
 ## What is pinned, and by what
 

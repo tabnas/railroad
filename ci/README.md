@@ -24,14 +24,15 @@ over it.
 Both workflows staged here have been promoted and now live in
 `.github/workflows/`:
 
-- **`rust.yml`**, the Rust gate. It checks this repository out beside
-  fresh clones of `parser`, `json` and `support` (the crate's three
-  path dependencies: all three are on crates.io, but the committed
-  manifest names them by path), installs the MSRV pinned in
-  `rs/Cargo.toml`, and runs `rust/run.sh`: format check, build, tests,
-  doctests, clippy with warnings denied, and a lockfile check that exempts
-  only the siblings' own versions. The script is the whole gate, so a local
-  `ci/rust/run.sh` says what CI would.
+- **`rust.yml`**, the Rust gate. It checks this repository out alone,
+  installs the MSRV pinned in `rs/Cargo.toml`, and runs `rust/run.sh`:
+  format check, build, tests, doctests and clippy with warnings denied,
+  each cargo command `--locked`. The engine, `tabnas-json` and
+  `tabnas-support` come from crates.io, at the versions `rs/Cargo.lock`
+  records, and no other repository is cloned. Until 10 December 2026 it
+  cloned `parser`, `json` and `support` beside the checkout, for a
+  manifest that took them by path. The script is the whole gate, so a
+  local `ci/rust/run.sh` says what CI would.
 - **`docs.yml`**, the prose gate: Vale over the reader-facing pages at the
   levels set in `.vale.ini`, on the file list `ts/scripts/gated-docs.cjs`
   produces. See `docs/STYLE-GUIDE.md`. `make prose` runs the identical
