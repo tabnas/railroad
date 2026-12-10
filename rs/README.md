@@ -128,11 +128,9 @@ The `cli` feature, on by default, builds the command and takes the
 consumer that wants neither takes the crate with
 `default-features = false`.
 
-In this repository, `Cargo.toml` takes its tabnas crates from sibling
-checkouts by path instead, `../parser/rs` and `../json/rs`, and the test
-suite needs `../support/rs` as a sibling too.
-The release workflow swaps those paths for crates.io versions when it
-publishes this crate.
+In this repository, `Cargo.toml` takes the same crates from crates.io,
+and the test suite takes `tabnas-support` from crates.io as a
+dev-dependency too.
 
 ## Differences from the canonical TypeScript
 
@@ -173,15 +171,16 @@ how the crate reaches the engine and in what Rust can express:
 
 ## Build and test
 
-The engine, the json grammar and the support crate are path dependencies
-on sibling checkouts, so there is nothing to fetch:
+The engine, the json grammar and the support crate come from crates.io,
+at the versions `Cargo.lock` records, so the suite runs with nothing
+checked out beside this repository:
 
 ```bash
 cargo test --all-targets
 ```
 
 Or, from the repository root, `make test-rs`. For what CI would say,
-including formatting, doctests and the lockfile check, run
+including formatting, doctests and `--locked` on every cargo command, run
 `ci/rust/run.sh`.
 
 The suite runs the shared `../test/spec/*.tsv` fixtures, the same files

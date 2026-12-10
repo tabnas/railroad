@@ -21,7 +21,7 @@ clean-ts:
 reset:
 	npm run reset
 
-# Rust (the crate in ../rs; the engine is a sibling checkout)
+# Rust (the crate in ../rs; the engine comes from crates.io)
 build-rs:
 	cd ../rs && cargo build --all-targets
 
